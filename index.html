@@ -13,7 +13,7 @@
    IDEA: a carved palace jharokha you open; every section sits in lamplight inside it.
    PICTURE: the couple framed in a gold Mughal arch, lit like a diya-lit window.
    COLOUR and TYPE: kumkum-maroon night, antique gold, ivory; Cormorant display, Jost text, Tiro Devanagari for the shloka.
-   LAYOUT: one-column ceremony scroll; gate → names → letter → couple → two-day schedule → film → venue → RSVP. */
+   LAYOUT: one-column ceremony scroll; gate → names → letter → couple → two-day schedule → film → venue. */
 :root{color-scheme:dark;--bg:#1B0607;--bg2:#2A0A0B;--ink:#F1DBA6;--soft:#d9c39a;--ivory:#F6EBD3;--gold:#D4A55A;--gold2:#F6DFA4;--line:rgba(212,165,90,.35);--red:#9B2320}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:70px}
@@ -135,23 +135,8 @@ nav.solid{background:rgba(27,6,7,.92);backdrop-filter:blur(8px);border-bottom:1p
 .btn:hover{filter:brightness(1.06)}
 .btn:focus-visible,.iconbtn:focus-visible,input:focus-visible,textarea:focus-visible,.chip input:focus-visible+span{outline:2px solid var(--gold2);outline-offset:3px}
 
-/* ---- rsvp ---- */
-.rsvp{max-width:620px;margin:40px auto 0;border:1px solid var(--line);border-radius:14px;padding:clamp(24px,5vw,44px);background:rgba(42,10,11,.75)}
-label{display:block;font-size:14px;color:var(--soft);margin:18px 0 8px}
-input[type=text],input[type=tel],textarea{width:100%;font:400 16px Jost;color:var(--ivory);background:#1B0607;border:1px solid var(--line);border-radius:10px;padding:13px 14px}
-textarea{min-height:96px;resize:vertical}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip input{position:absolute;opacity:0}
-.chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px}
-.chip input:checked+span{background:var(--gold);color:#2A0A0B;border-color:var(--gold)}
-.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px}
-.stepper button{width:44px;height:44px;border:0;background:none;color:var(--gold2);font-size:22px;cursor:pointer;border-radius:50%}
-.stepper output{min-width:44px;text-align:center;font:500 22px Cormorant,serif}
-.err{color:#ffb4a8;font-size:14px;min-height:20px;margin-top:10px}
-.thanks{text-align:center}
-.thanks h3{font-size:42px;color:var(--gold2);margin-bottom:8px}
-.thanks .btns{justify-content:center}
 
+.err{font-size:14px;min-height:20px;margin-top:10px}
 footer{text-align:center;padding:70px 18px 40px;border-top:1px solid var(--line)}
 footer .serif{font-size:clamp(40px,7vw,64px);color:var(--gold2)}
 .credit{margin-top:34px;font-size:13px;color:rgba(241,219,166,.55)}
@@ -185,7 +170,7 @@ footer .serif{font-size:clamp(40px,7vw,64px);color:var(--gold2)}
 
 <nav id="nav">
   <a class="mono" href="#top">S &amp; R</a>
-  <div class="links"><a href="#invitation">Invitation</a><a href="#couple">The couple</a><a href="#celebrations">Celebrations</a><a href="#film">Film</a><a href="#venue">Venue</a><a href="#rsvp">RSVP</a></div>
+  <div class="links"><a href="#invitation">Invitation</a><a href="#couple">The couple</a><a href="#celebrations">Celebrations</a><a href="#film">Film</a><a href="#venue">Venue</a></div>
   <button class="iconbtn off" id="mute" aria-label="Play music"><span class="bars"><i></i><i></i><i></i></span></button>
 </nav>
 
@@ -274,33 +259,6 @@ footer .serif{font-size:clamp(40px,7vw,64px);color:var(--gold2)}
   </div>
 </section>
 
-<section class="band" id="rsvp">
-  <div class="wrap center">
-    <div class="kicker rv">Kindly respond</div>
-    <h2 class="rv">RSVP</h2>
-  </div>
-  <div class="rsvp rv" id="rsvpBox">
-    <form id="form" novalidate>
-      <label for="name">Your name</label>
-      <input type="text" id="name" autocomplete="name" placeholder="Full name">
-      <label for="phone">Phone (optional)</label>
-      <input type="tel" id="phone" autocomplete="tel" placeholder="+91">
-      <label id="attLbl">Will you join us?</label>
-      <div class="chips" role="radiogroup" aria-labelledby="attLbl">
-        <label class="chip" style="margin:0"><input type="radio" name="att" value="Both days" checked><span>Both days</span></label>
-        <label class="chip" style="margin:0"><input type="radio" name="att" value="Wednesday, 9 Dec"><span>Wed, 9 Dec</span></label>
-        <label class="chip" style="margin:0"><input type="radio" name="att" value="Thursday, 10 Dec"><span>Thu, 10 Dec</span></label>
-        <label class="chip" style="margin:0"><input type="radio" name="att" value="Unable to attend"><span>Can't make it</span></label>
-      </div>
-      <div id="guestRow"><label id="gLbl">Number of guests</label>
-      <div class="stepper" role="group" aria-labelledby="gLbl"><button type="button" id="minus" aria-label="Fewer guests">−</button><output id="guests">2</output><button type="button" id="plus" aria-label="More guests">+</button></div></div>
-      <label for="msg">A blessing for the couple (optional)</label>
-      <textarea id="msg" placeholder="Your wishes…"></textarea>
-      <div class="err" id="err" aria-live="polite"></div>
-      <div class="btns" style="margin-top:8px"><button class="btn" type="submit">Send RSVP</button></div>
-    </form>
-  </div>
-</section>
 
 <footer>
   <div class="kicker">With love</div>
@@ -312,8 +270,6 @@ footer .serif{font-size:clamp(40px,7vw,64px);color:var(--gold2)}
 
 <script>
 {
-// ===== CONFIG: set the family's WhatsApp number (country code, digits only) to receive RSVPs, e.g. "919876543210".
-const RSVP_WHATSAPP = "";
 const ADDRESS = "SatyaSushila Hotel & Resort, Marriage Garden, Indore, Madhya Pradesh";
 const DAYS = [
   {name:"Wednesday",date:"9 December 2026",ymd:"20261209",events:[
@@ -361,29 +317,6 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // copy address
 document.getElementById('copyAddr').addEventListener('click',async()=>{const m=document.getElementById('copyMsg');
   try{await navigator.clipboard.writeText(ADDRESS);m.textContent='Address copied.'}catch{m.textContent=ADDRESS}});
-
-// RSVP
-const g=document.getElementById('guests');let guests=2;
-document.getElementById('minus').onclick=()=>{guests=Math.max(1,guests-1);g.textContent=guests};
-document.getElementById('plus').onclick=()=>{guests=Math.min(20,guests+1);g.textContent=guests};
-const form=document.getElementById('form'),box=document.getElementById('rsvpBox');
-form.addEventListener('change',()=>{document.getElementById('guestRow').style.display=form.att.value==='Unable to attend'?'none':''});
-function thanks(r){
-  const text=`RSVP · Suyash & Ritu's wedding\nName: ${r.name}${r.phone?`\nPhone: ${r.phone}`:''}\nAttending: ${r.att}${r.att!=='Unable to attend'?`\nGuests: ${r.guests}`:''}${r.msg?`\nWishes: ${r.msg}`:''}`;
-  const wa=`https://wa.me/${RSVP_WHATSAPP}?text=${encodeURIComponent(text)}`;
-  const coming=r.att!=='Unable to attend';
-  box.innerHTML=`<div class="thanks"><h3>${coming?'Thank you, ':'We will miss you, '}${esc(r.name.split(' ')[0])}</h3>
-  <p>${coming?`We have noted <b>${esc(r.guests)}</b> ${r.guests==1?'guest':'guests'} for <b>${esc(r.att)}</b>.`:'Thank you for letting us know. Your blessings mean the world.'}</p>
-  <p style="color:var(--soft);font-size:14px">One last step: send it to the family on WhatsApp so it reaches them.</p>
-  <div class="btns"><a class="btn" href="${wa}" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn alt" type="button" id="edit">Edit response</button></div></div>`;
-  document.getElementById('edit').onclick=()=>location.reload();
-}
-form.addEventListener('submit',e=>{e.preventDefault();const err=document.getElementById('err');
-  const r={name:form.name.value.trim(),phone:document.getElementById('phone').value.trim(),att:form.att.value,guests,msg:document.getElementById('msg').value.trim()};
-  if(r.name.length<2){err.textContent='Please add your name.';form.name.focus();return}
-  try{localStorage.setItem('rsvp-suyash-ritu',JSON.stringify(r))}catch{}
-  thanks(r)});
-try{const saved=JSON.parse(localStorage.getItem('rsvp-suyash-ritu')||'null');if(saved&&saved.name)thanks(saved)}catch{}
 
 // petals
 const cv=document.getElementById('petals'),ctx=cv.getContext('2d');
